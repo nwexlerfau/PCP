@@ -332,7 +332,7 @@ def exercise_inverse(show_result=True):
             K: Number of frequency bins
 
         Returns:
-            dft: The DFT matrix
+            dft_inv: The DFT matrix
         """
         dft_inv = np.zeros((K, N), dtype=np.complex128)
         time_index = np.arange(N)
@@ -354,35 +354,35 @@ def exercise_inverse(show_result=True):
     print('Comparison between DFT_inv and DFT_inv_via_np:',
           np.allclose(dft_inv_mat, dft_inv_mat_np))
 
-    def fft_inv(x):
+    def fft_inv(X):
         """Compute the fast inverse Fourier transform (FFT)
 
         Notebook: PCP_09_dft.ipynb
 
         Args:
-            x: Signal to be transformed
+            X: Fourier transform of x
 
         Returns:
-            X: Fourier transform of x
+            x: Original signal
         """
-        x = x.astype(np.complex128)
-        N = len(x)
+        X = X.astype(np.complex128)
+        N = len(X)
         log2N = np.log2(N)
         assert log2N == int(log2N), 'N must be a power of two!'
-        X = np.zeros(N, dtype=np.complex128)
+        x = np.zeros(N, dtype=np.complex128)
 
         if N == 1:
-            return x
+            return X
         else:
             this_range = np.arange(N)
-            A = fft_inv(x[this_range % 2 == 0])
-            B = fft_inv(x[this_range % 2 == 1])
+            A = fft_inv(X[this_range % 2 == 0])
+            B = fft_inv(X[this_range % 2 == 1])
             range_twiddle_k = np.arange(N // 2)
             sigma = np.exp(2j * np.pi * range_twiddle_k / N)
             C = sigma * B
-            X[:N//2] = A + C
-            X[N//2:] = A - C
-            return X / 2
+            x[:N//2] = A + C
+            x[N//2:] = A - C
+            return x / 2
 
     N = 16
     x = np.arange(N).astype('float')
