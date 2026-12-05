@@ -1,2 +1,1 @@
-from .module import string_init, \
-    test_function_init
+from .module import string_init, test_function_init
